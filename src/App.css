@@ -1,38 +1,156 @@
-.App {
+/* =========================================
+   STRUCTURE GLOBALE
+   ========================================= */
+   .app-main-container {
+    min-height: 100vh;
+    background-color: #ffffff;
+  }
+  
+  /* =========================================
+     ÉCRAN DE DÉMARRAGE (SPLASH SCREEN)
+     ========================================= */
+  .splash-screen {
+    position: fixed;
+    /* inset: 0 remplace top/left/width/height pour plus de modernité */
+    inset: 0; 
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    z-index: 99999;
+    /* Aligne le contenu au centre et le footer en bas */
+    justify-content: space-between; 
+  }
+  
+  /* Conteneur central pour le logo W */
+  .splash-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .splash-logo {
+    width: 115px; /* Taille optimale */
+    height: auto;
+    display: block;
+    /* Animation avec effet de rebond "Pop" */
+    animation: logoPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    /* Ombre portée bleutée très subtile pour le relief */
+    filter: drop-shadow(0px 8px 15px rgba(67, 100, 247, 0.15));
+  }
+  
+  /* =========================================
+     FOOTER (BAS DE PAGE)
+     ========================================= */
+  .splash-footer {
+    padding-bottom: 60px; /* Espace identique à Instagram */
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  .footer-from {
+    margin: 0;
+    color: #999999;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  
+  .footer-brand {
+    display: block;
+    margin-top: 8px;
+    font-weight: 800;
+    /* Couleur bleue premium cohérente avec le logo */
+    color: #4364F7 !important; 
+    font-size: 20px;
+    letter-spacing: 4px; /* Espacement pro des lettres */
+    text-transform: uppercase;
+  }
+  
+  /* =========================================
+     ANIMATIONS
+     ========================================= */
+  @keyframes logoPop {
+    0% { 
+      opacity: 0; 
+      transform: scale(0.6) translateY(20px); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: scale(1) translateY(0); 
+    }
+  }
+  
+  /* Sécurité : cache toute image qui ne se chargerait pas */
+  img[alt="WISTAGRAM"], img[alt="Wistagram"] {
+    display: none !important;
+  }/* Structure */
+.app-main-container {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* Splash Screen */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  z-index: 99999;
+  justify-content: space-between;
+}
+
+.splash-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Logo GIGANTIQUE et FUSIONNÉ */
+.splash-logo-premium {
+  width: 250px; /* Taille très large */
+  height: auto;
+  display: block;
+  /* Fusionne l'image avec le fond blanc pour enlever les impuretés */
+  mix-blend-mode: multiply; 
+  /* Animation pro : apparition + zoom léger + flou sortant */
+  animation: splashFadeIn 1.5s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+
+.splash-footer {
+  padding-bottom: 60px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.footer-from {
+  color: #999;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.footer-brand {
+  display: block;
+  margin-top: 10px;
+  font-weight: 800;
+  color: #4364F7 !important;
+  font-size: 22px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-family: sans-serif;
+}
+
+/* Animation de fusion */
+@keyframes splashFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(8px);
   }
-}
-
-.App-header {
-  background-color: #050505;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: rgb(255, 255, 255);
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
   }
 }

@@ -18,10 +18,7 @@ export default function BirthDateForm({ userEmail, onSubmit }) {
     // Calcul de l’âge
     let age = today.getFullYear() - birthdate.getFullYear();
     const monthDiff = today.getMonth() - birthdate.getMonth();
-    if (
-      monthDiff < 0 ||
-      (monthDiff === 0 && today.getDate() < birthdate.getDate())
-    ) {
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthdate.getDate())) {
       age--;
     }
 
@@ -31,7 +28,7 @@ export default function BirthDateForm({ userEmail, onSubmit }) {
       return;
     }
 
-    onSubmit(birthdate.toISOString().split("T")[0]); // Renvoie la date sous format "YYYY-MM-DD"
+    onSubmit(birthdate.toISOString().split("T")[0]); // Renvoie "YYYY-MM-DD"
   };
 
   return (
@@ -42,13 +39,32 @@ export default function BirthDateForm({ userEmail, onSubmit }) {
         left: 0,
         width: "100vw",
         height: "100vh",
-        background: "linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%)", // 🌸 fond uniforme rose/orange
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
         color: "#fff",
         textAlign: "center",
+        fontFamily: "sans-serif",
+        margin: 0,
+        overflow: "hidden",
+        background: `
+          radial-gradient(
+            circle at top left,
+            #FFF6A5 0%,
+            #F7E96A 20%,
+            #CDE7A0 45%,
+            rgba(205,231,160,0.6) 60%,
+            transparent 75%
+          ),
+          linear-gradient(
+            90deg,
+            #CFE58C 0%,
+            #9ED9B5 35%,
+            #6FD3C6 60%,
+            #3BBCE3 100%
+          )
+        `,
       }}
     >
       <h2 style={{ marginBottom: "30px", fontWeight: "bold" }}>
@@ -60,11 +76,12 @@ export default function BirthDateForm({ userEmail, onSubmit }) {
         style={{
           display: "flex",
           gap: "10px",
-          background: "#fff",
-          borderRadius: "12px",
+          background: "rgba(255,255,255,0.15)",
+          borderRadius: "16px",
           padding: "15px 20px",
-          boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
+          boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
           alignItems: "center",
+          backdropFilter: "blur(12px)",
         }}
       >
         {/* Jour */}
@@ -135,7 +152,7 @@ export default function BirthDateForm({ userEmail, onSubmit }) {
           type="submit"
           style={{
             padding: "8px 20px",
-            backgroundColor: "#007bff",
+            backgroundColor: "#3BBCE3",
             color: "#fff",
             border: "none",
             borderRadius: "8px",

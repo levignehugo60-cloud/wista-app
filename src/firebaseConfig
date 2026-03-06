@@ -1,19 +1,25 @@
-// src/firebase.js
+// src/firebaseConfig
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "TA_CLE_API_ICI",
-  authDomain: "TON_PROJET.firebaseapp.com",
-  projectId: "TON_PROJET",
-  storageBucket: "TON_PROJET.appspot.com",
-  messagingSenderId: "TON_ID",
-  appId: "TON_APP_ID"
+  apiKey: "AIzaSyABeqqcRyXnEYsh1GEc22ftdUkIiqPGYfE",
+  authDomain: "messagerie-caf0e.firebaseapp.com",
+  projectId: "messagerie-caf0e",
+  storageBucket: "messagerie-caf0e.appspot.com",
+  messagingSenderId: "344899748425",
+  appId: "1:344899748425:web:84759711368288b34ab598",
 };
 
-// Initialise Firebase
+// 🔥 Initialisation Firebase (UNE SEULE FOIS)
 const app = initializeApp(firebaseConfig);
+
+// 🔐 Auth Firebase
 export const auth = getAuth(app);
+
+// 🔑 Google provider (optionnel)
 export const googleProvider = new GoogleAuthProvider();
+
+// 🗄️ Firestore
 export const db = getFirestore(app);
